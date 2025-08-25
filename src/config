@@ -1,0 +1,26 @@
+ngx_addon_name=ngx_http_auto_proxy_module
+
+# 模块类型：HTTP 过滤模块（AUX_FILTER 表示辅助过滤器）
+ngx_module_type=HTTP_AUX_FILTER
+
+# 模块名称
+ngx_module_name=ngx_http_auto_proxy_module
+
+# 模块源文件列表，使用双引号包裹，路径清晰
+ngx_module_srcs="\
+    $ngx_addon_dir/main.c                  \
+    $ngx_addon_dir/router.c                \
+    $ngx_addon_dir/command.c               \
+    $ngx_addon_dir/config.c                \
+    $ngx_addon_dir/version/$NGINX_MODULE_VERSION/module.c   \
+    $ngx_addon_dir/encrypt.c               \
+    "
+
+# 添加自定义包含路径
+ngx_module_incs="\
+    $ngx_addon_dir/include                \
+    $ngx_addon_dir/                       \
+    $ngx_addon_dir/version/$NGINX_MODULE_VERSION  \
+    "
+# 导入 Nginx 构建系统模块处理脚本
+. auto/module
